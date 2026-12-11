@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rack-Labeler</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --fg: #1b1f24;
+        --mut: #667085;
+        --card: #fff;
+        --line: #d9dde3;
+        --acc: #1f6feb;
+        --err: #b42318;
+        --ok: #067647;
+        --warn: #b54708;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14171b;
+          --fg: #e6e8eb;
+          --mut: #98a2b3;
+          --card: #1d2127;
+          --line: #323841;
+          --acc: #6ea8ff;
+          --err: #ff8a80;
+          --ok: #5ed3a0;
+          --warn: #f6b26b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      header {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+        display: flex;
+        gap: 16px;
+        align-items: baseline;
+      }
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+      header span {
+        color: var(--mut);
+        font-size: 13px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 16px;
+        padding: 16px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 0 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--mut);
+      }
+      input[type="search"],
+      input[type="password"],
+      input[type="text"] {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      button {
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--card);
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+      }
+      button.primary {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      ul {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+      }
+      li.dev {
+        padding: 7px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      li.dev:hover {
+        background: rgba(127, 127, 127, 0.12);
+      }
+      li.dev.off {
+        opacity: 0.5;
+      }
+      .mut {
+        color: var(--mut);
+        font-size: 13px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .kinds label {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        margin: 2px 14px 2px 0;
+      }
+      .problems {
+        color: var(--err);
+        margin: 8px 0 0;
+        padding-left: 18px;
+        list-style: disc;
+      }
+      .skipped {
+        color: var(--warn);
+        margin: 8px 0 0;
+        padding-left: 18px;
+        list-style: disc;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 4px 6px;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .bar {
+        height: 8px;
+        background: var(--line);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        background: var(--ok);
+        width: 0;
+        transition: width 0.3s;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        align-items: center;
+      }
+      iframe {
+        width: 100%;
+        height: 520px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin-top: 10px;
+        background: #fff;
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .err {
+        color: var(--err);
+      }
+      #msg {
+        margin: 0 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Rack-Labeler</h1>
+      <span>Server-Etiketten aus NetBox und Snipe-IT über Tagwerk</span>
+    </header>
+    <main>
+      <section>
+        <h2>Server suchen</h2>
+        <input id="q" type="search" placeholder="Name oder Teil des Namens …" autocomplete="off" />
+        <ul id="results"></ul>
+        <p class="mut" id="hint">
+          Tippen, dann Server anklicken. Es werden nur Geräte mit konfiguriertem Gerätetyp gefunden.
+        </p>
+        <div id="auth" hidden>
+          <h2>Zugriff</h2>
+          <input id="token" type="password" placeholder="Zugriffstoken" />
+        </div>
+      </section>
+      <div>
+        <p id="msg" class="mut"></p>
+        <div id="cards"></div>
+        <div class="actions">
+          <button id="allprev" disabled>Vorschau aller (PDF)</button
+          ><button id="allprint" class="primary" disabled>Alle drucken</button>
+        </div>
+        <iframe id="pdf" hidden title="Vorschau"></iframe>
+      </div>
+    </main>
+    <script>
+      "use strict";
+      const $ = (s) => document.querySelector(s);
+      const state = { config: null, selected: new Map() }; // name -> { type, only:Set|null, plan, batchId }
+      const tokenInput = $("#token");
+      tokenInput.value = localStorage.getItem("rl-token") || "";
+      tokenInput.addEventListener("change", () => {
+        localStorage.setItem("rl-token", tokenInput.value);
+        init();
+      });
+
+      async function api(path, opts) {
+        const headers = Object.assign(
+          { "Content-Type": "application/json" },
+          tokenInput.value ? { Authorization: "Bearer " + tokenInput.value } : {},
+        );
+        const res = await fetch(path, Object.assign({ headers }, opts));
+        return res;
+      }
+      const esc = (s) =>
+        String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      function say(text, cls) {
+        const m = $("#msg");
+        m.textContent = text || "";
+        m.className = cls || "mut";
+      }
+
+      async function init() {
+        const res = await api("/api/config");
+        if (res.status === 401) {
+          $("#auth").hidden = false;
+          say("Zugriffstoken eingeben.", "err");
+          return;
+        }
+        state.config = await res.json();
+        $("#auth").hidden = !state.config.authRequired;
+        say("");
+      }
+
+      let timer;
+      $("#q").addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(search, 250);
+      });
+      async function search() {
+        const q = $("#q").value.trim();
+        if (!state.config) await init();
+        const res = await api("/api/devices?q=" + encodeURIComponent(q));
+        const ul = $("#results");
+        if (!res.ok) {
+          ul.innerHTML = "";
+          say("Suche fehlgeschlagen: " + ((await res.json()).error || res.status), "err");
+          return;
+        }
+        const { devices } = await res.json();
+        ul.innerHTML = devices.length ? "" : "<li class='mut'>Nichts gefunden.</li>";
+        for (const d of devices) {
+          const li = document.createElement("li");
+          li.className = "dev" + (d.configured ? "" : " off");
+          li.innerHTML =
+            "<span>" + esc(d.name) + "</span><span class='mut'>" + esc(d.rack || "") + " · " + esc(d.type) + "</span>";
+          li.onclick = () => add(d);
+          ul.appendChild(li);
+        }
+      }
+
+      function add(d) {
+        if (!state.selected.has(d.name))
+          state.selected.set(d.name, { type: d.type, only: null, plan: null, batchId: null });
+        render();
+        check(d.name);
+      }
+
+      function currentOnly(name) {
+        const s = state.selected.get(name);
+        return s.only ? [...s.only] : undefined;
+      }
+
+      async function check(name) {
+        const s = state.selected.get(name);
+        s.plan = null;
+        render();
+        const res = await api("/api/plan", {
+          method: "POST",
+          body: JSON.stringify({ device: name, only: currentOnly(name) }),
+        });
+        s.plan = await res.json();
+        if (!res.ok)
+          s.plan = {
+            device: name,
+            problems: [{ kind: "system", message: s.plan.error || "Fehler" }],
+            items: [],
+            skipped: [],
+            printable: false,
+            selected: [],
+          };
+        render();
+      }
+
+      function render() {
+        const cards = $("#cards");
+        cards.innerHTML = "";
+        for (const [name, s] of state.selected) {
+          const cfg = s.cfg;
+          const div = document.createElement("div");
+          div.className = "card";
+          const p = s.plan;
+          let html =
+            "<h3><span>" +
+            esc(name) +
+            "</span><span class='mut'>" +
+            esc(p && p.rack ? p.rack : "") +
+            (p && p.assetTag ? " · " + esc(p.assetTag) : "") +
+            "</span></h3>";
+          html += "<div class='kinds'>";
+          if (cfg)
+            for (const l of cfg.labels) {
+              const on = !s.only || s.only.has(l.kind);
+              html +=
+                "<label><input type='checkbox' data-kind='" +
+                esc(l.kind) +
+                "'" +
+                (on ? " checked" : "") +
+                "> " +
+                esc(l.title) +
+                "</label>";
+            }
+          html += "</div>";
+          if (!p) html += "<p class='mut'>Prüfe Quelldaten …</p>";
+          else {
+            if (p.problems.length)
+              html +=
+                "<ul class='problems'>" +
+                p.problems.map((x) => "<li><b>" + esc(x.kind) + ":</b> " + esc(x.message) + "</li>").join("") +
+                "</ul>";
+            if (p.warnings && p.warnings.length)
+              html += "<ul class='skipped'>" + p.warnings.map((x) => "<li>⚠ " + esc(x) + "</li>").join("") + "</ul>";
+            if (p.skipped && p.skipped.length)
+              html +=
+                "<ul class='skipped'>" +
+                p.skipped.map((x) => "<li>" + esc(x.kind) + " übersprungen: " + esc(x.reason) + "</li>").join("") +
+                "</ul>";
+            if (p.items.length) {
+              html +=
+                "<table><tr><th>Art</th><th>Vorlage → Ziel</th><th>Inhalt</th><th>Anz.</th></tr>" +
+                p.items
+                  .map(
+                    (i) =>
+                      "<tr><td>" +
+                      esc(i.kind) +
+                      (i.partCount > 1 ? " " + (i.part + 1) + "/" + i.partCount : "") +
+                      "</td><td>" +
+                      esc(i.template) +
+                      " → " +
+                      esc(i.target) +
+                      "</td><td>" +
+                      esc(i.summary) +
+                      "</td><td>" +
+                      i.copies +
+                      "</td></tr>",
+                  )
+                  .join("") +
+                "</table>";
+            }
+            html +=
+              "<p class='" +
+              (p.printable ? "ok" : "err") +
+              "'>" +
+              (p.printable
+                ? p.labelCount + " Etiketten in " + p.items.length + " Aufträgen bereit."
+                : "Nicht druckbar – bitte die Quelldaten in NetBox/Snipe-IT ergänzen.") +
+              "</p>";
+          }
+          if (s.batchId)
+            html +=
+              "<div class='mut' id='b-" +
+              esc(s.batchId) +
+              "'>Satz " +
+              esc(s.batchId) +
+              "<div class='bar'><i></i></div><span class='st'></span></div>";
+          html +=
+            "<div class='actions'><button data-act='prev'" +
+            (p && p.printable ? "" : " disabled") +
+            ">Vorschau (PDF)</button><button class='primary' data-act='print'" +
+            (p && p.printable ? "" : " disabled") +
+            ">Drucken</button><button data-act='recheck'>Neu prüfen</button><button data-act='remove'>Entfernen</button></div>";
+          div.innerHTML = html;
+          div.querySelectorAll("input[data-kind]").forEach((cb) =>
+            cb.addEventListener("change", () => {
+              const kinds = [...div.querySelectorAll("input[data-kind]")];
+              const chosen = kinds.filter((k) => k.checked).map((k) => k.dataset.kind);
+              s.only = chosen.length === kinds.length ? null : new Set(chosen);
+              check(name);
+            }),
+          );
+          div
+            .querySelectorAll("button[data-act]")
+            .forEach((b) => b.addEventListener("click", () => act(name, b.dataset.act)));
+          cards.appendChild(div);
+        }
+        const ready = [...state.selected.values()].filter((s) => s.plan && s.plan.printable);
+        $("#allprev").disabled = $("#allprint").disabled = ready.length === 0 || ready.length !== state.selected.size;
+      }
+
+      async function preview(name) {
+        say("Erzeuge Vorschau …");
+        const res = await api("/api/preview", {
+          method: "POST",
+          body: JSON.stringify({ device: name, only: currentOnly(name) }),
+        });
+        if (!res.ok) {
+          say("Vorschau nicht möglich: " + ((await res.json()).error || "Daten unvollständig"), "err");
+          return;
+        }
+        const blob = await res.blob();
+        const f = $("#pdf");
+        f.hidden = false;
+        f.src = URL.createObjectURL(blob);
+        say("Vorschau für " + name + " (alle Etiketten in echter Größe).", "mut");
+      }
+
+      async function print(name) {
+        const s = state.selected.get(name);
+        if (!confirm(s.plan.labelCount + " Etiketten für " + name + " an Tagwerk senden?")) return;
+        const res = await api("/api/print", {
+          method: "POST",
+          body: JSON.stringify({ device: name, only: currentOnly(name) }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          s.plan = body.problems ? body : s.plan;
+          say("Nicht gedruckt: " + (body.error || "Daten unvollständig"), "err");
+          render();
+          return;
+        }
+        s.batchId = body.batchId;
+        say(
+          body.existing
+            ? "Satz war bereits angelegt (gleiche Daten): " + body.batchId
+            : "Satz angelegt: " + body.batchId + " – ggf. im Tagwerk-Studio freigeben.",
+          body.existing ? "mut" : "ok",
+        );
+        render();
+        follow(name, body.batchId);
+      }
+
+      async function follow(name, id) {
+        for (let i = 0; i < 600; i++) {
+          const res = await api("/api/batches/" + encodeURIComponent(id));
+          if (!res.ok) return;
+          const b = await res.json();
+          const box = document.getElementById("b-" + id);
+          if (box) {
+            const pct = b.labelCount ? Math.round((100 * (b.labelsDone || 0)) / b.labelCount) : 0;
+            box.querySelector("i").style.width = pct + "%";
+            box.querySelector(".st").textContent =
+              b.state + " · " + (b.labelsDone || 0) + "/" + (b.labelCount || "?") + " Etiketten";
+          }
+          if (b.state === "completed" || b.state === "finished_with_errors") {
+            if (box && !box.querySelector("button")) {
+              const btn = document.createElement("button");
+              btn.textContent = "Nachdrucken";
+              btn.style.marginLeft = "10px";
+              btn.onclick = async () => {
+                if (!confirm("Satz " + id + " wirklich noch einmal drucken?")) return;
+                const r = await api("/api/batches/" + encodeURIComponent(id) + "/reprint", {
+                  method: "POST",
+                  body: "{}",
+                });
+                const j = await r.json();
+                if (!r.ok) {
+                  say("Nachdruck fehlgeschlagen: " + (j.error || r.status), "err");
+                  return;
+                }
+                const s = state.selected.get(name);
+                s.batchId = j.batchId;
+                say("Nachdruck angelegt: " + j.batchId, "ok");
+                render();
+                follow(name, j.batchId);
+              };
+              box.appendChild(btn);
+            }
+            return;
+          }
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+
+      async function act(name, a) {
+        if (a === "remove") {
+          state.selected.delete(name);
+          render();
+        } else if (a === "recheck") check(name);
+        else if (a === "prev") preview(name);
+        else if (a === "print") print(name);
+      }
+      $("#allprint").addEventListener("click", async () => {
+        for (const n of state.selected.keys()) await print(n);
+      });
+      $("#allprev").addEventListener("click", async () => {
+        for (const n of state.selected.keys()) await preview(n);
+      });
+      init();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "format": "tagwerk.template/1",
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "template": {
+    "id": "stecker-flach",
+    "kind": "template",
+    "name": "Stecker flach",
+    "description": "Ein flaches Steckeretikett in fester Größe (Platzhalter 30 × 8 mm): eigener Port oben, Gegenstelle darunter.",
+    "tags": [
+      "rack-labeler"
+    ],
+    "version": 1
+  },
+  "document": {
+    "format": "tagwerk.label/1",
+    "meta": {
+      "name": "Stecker flach"
+    },
+    "size": {
+      "mode": "fixed",
+      "widthMm": 30,
+      "heightMm": 8
+    },
+    "orientation": "landscape",
+    "fields": [
+      {
+        "key": "near",
+        "label": "Dieses Ende",
+        "type": "text",
+        "required": true,
+        "sample": "QSFP1"
+      },
+      {
+        "key": "far",
+        "label": "Anderes Ende",
+        "type": "text",
+        "required": true,
+        "sample": "sw-r12-01 Eth1/23"
+      }
+    ],
+    "pages": [
+      {
+        "id": "p1",
+        "root": {
+          "id": "root",
+          "type": "frame",
+          "padding": 0.5,
+          "layout": {
+            "mode": "flow",
+            "direction": "column",
+            "gap": 0.3,
+            "align": "stretch"
+          },
+          "children": [
+            {
+              "id": "near",
+              "type": "text",
+              "content": "{{near}}",
+              "style": {
+                "sizeMm": 4,
+                "font": {
+                  "family": "Inter",
+                  "weight": 700
+                }
+              },
+              "fit": {
+                "mode": "both",
+                "minSizeMm": 1.2,
+                "maxSizeMm": 6
+              },
+              "maxLines": 1,
+              "alignH": "center",
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              }
+            },
+            {
+              "id": "far",
+              "type": "text",
+              "content": "{{far}}",
+              "style": {
+                "sizeMm": 3
+              },
+              "fit": {
+                "mode": "both",
+                "minSizeMm": 1.2,
+                "maxSizeMm": 5
+              },
+              "maxLines": 1,
+              "alignH": "center",
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": []
+}

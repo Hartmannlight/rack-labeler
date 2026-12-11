@@ -1,0 +1,124 @@
+{
+  "format": "tagwerk.template/1",
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "template": {
+    "id": "kabelfahne",
+    "kind": "template",
+    "name": "Kabelfahne",
+    "description": "Kabelfähnchen: Gegenstelle und eigener Port, so groß wie möglich. Kabeldurchmesser ist ein Platzhalter.",
+    "tags": [
+      "rack-labeler"
+    ],
+    "version": 1
+  },
+  "document": {
+    "format": "tagwerk.label/1",
+    "meta": {
+      "name": "Kabelfahne"
+    },
+    "size": {
+      "mode": "flexible",
+      "designWidthMm": 60,
+      "designHeightMm": 12
+    },
+    "orientation": "landscape",
+    "fields": [
+      {
+        "key": "near",
+        "label": "Dieses Ende",
+        "type": "text",
+        "required": true,
+        "sample": "srv-r12-07 PSU1"
+      },
+      {
+        "key": "far",
+        "label": "Anderes Ende",
+        "type": "text",
+        "required": true,
+        "sample": "PDU-R12-A A7"
+      }
+    ],
+    "pages": [
+      {
+        "id": "p1",
+        "root": {
+          "id": "root",
+          "type": "frame",
+          "padding": 0,
+          "layout": {
+            "mode": "flow",
+            "direction": "row"
+          },
+          "children": [
+            {
+              "id": "flag",
+              "type": "cableFlag",
+              "cableDiameterMm": 6,
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              },
+              "face": {
+                "id": "face",
+                "type": "frame",
+                "padding": 0.8,
+                "layout": {
+                  "mode": "flow",
+                  "direction": "column",
+                  "gap": 0.4,
+                  "align": "stretch"
+                },
+                "children": [
+                  {
+                    "id": "near",
+                    "type": "text",
+                    "content": "{{near}}",
+                    "style": {
+                      "sizeMm": 4,
+                      "font": {
+                        "family": "Inter",
+                        "weight": 700
+                      }
+                    },
+                    "fit": {
+                      "mode": "both",
+                      "minSizeMm": 1.5,
+                      "maxSizeMm": 8
+                    },
+                    "maxLines": 1,
+                    "flex": {
+                      "grow": 1,
+                      "shrink": 1,
+                      "basis": 0
+                    }
+                  },
+                  {
+                    "id": "far",
+                    "type": "text",
+                    "content": "→ {{far}}",
+                    "style": {
+                      "sizeMm": 4
+                    },
+                    "fit": {
+                      "mode": "both",
+                      "minSizeMm": 1.5,
+                      "maxSizeMm": 8
+                    },
+                    "maxLines": 1,
+                    "flex": {
+                      "grow": 1,
+                      "shrink": 1,
+                      "basis": 0
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": []
+}

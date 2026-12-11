@@ -1,0 +1,126 @@
+# Entwicklungs-Konfiguration gegen die lokale Docker-NetBox (127.0.0.1:18200) und den Snipe-IT-Mock (18100).
+tagwerk:
+  url: http://127.0.0.1:18090
+  tokenEnv: TAGWERK_TOKEN
+  webhookSecretEnv: TAGWERK_WEBHOOK_SECRET
+  policy: hold
+
+netbox:
+  url: http://127.0.0.1:18200
+  tokenEnv: NETBOX_TOKEN
+  # Eigenheit: echte Switches ohne Interfaces im Rack, ein "virtual chassi"-Gerät trägt alle Interfaces
+  virtualChassis:
+    deviceTypes: [virtual-chassi]
+    memberDeviceTypes: [juniper-ex4650]
+    interfacePattern: "^[a-z]+-(\\d+)/(\\d+)/(\\d+)$"   # xe-1/0/8 → FPC 1, Port 8
+    order: top-first                                   # FPC 0 = oberster Switch, FPC 1 = der darunter
+    text: "{{member}} Port {{portNumber}}"
+
+snipeit:
+  url: http://127.0.0.1:18100
+  tokenEnv: SNIPEIT_TOKEN
+  lookup: [assetTag, serial]
+  disks:
+    source: assigned-assets
+    category: Festplatte
+    bayFrom: name
+    bayRegex: "Bay\\s*(\\d+)"
+
+deviceTypes:
+  dell-r750:
+    description: Dell PowerEdge R750, 12 Schächte
+    match: ["dell-r7*"]
+    bays: { count: 12, first: 0 }
+    labels:
+      - kind: name-front
+        title: Name Vorderseite
+        groups: [names]
+        template: server-name@1
+        target: flach-50x25
+        data: { name: "{{device.name}}", sub: "{{device.rackU}}" }
+      - kind: name-rear
+        title: Name Rückseite
+        groups: [names]
+        template: server-name@1
+        target: flach-50x25
+        data: { name: "{{device.name}}", sub: "{{device.rackU}}" }
+      - kind: disk-strip
+        title: Plattenschächte
+        groups: [disks]
+        template: platten-streifen@1
+        target: flach-62
+        data:
+          name: "{{device.name}}"
+          bays: { each: bays, map: { bay: "{{item.bay}}", serial: "{{item.serial | default('')}}" } }
+      - kind: top
+        title: Oberseite
+        groups: [top]
+        template: oberseite@1
+        target: gross-100x50
+        data:
+          tag: "{{asset.tag}}"
+          name: "{{device.name}}"
+          url: "{{asset.url}}"
+          model: "{{asset.model | default('')}}"
+          serial: "{{asset.serial | default('')}}"
+          rack: "{{device.rackU | default('')}}"
+          purchased: "{{asset.purchaseDate | default('')}}"
+      - kind: cable-flags
+        title: Kabelfähnchen PSU1/PSU2/Management (beide Enden)
+        groups: [cables]
+        template: kabelfahne@1
+        target: fahne-12mm
+        forEach: { source: cables, ports: [PSU1, PSU2, iDRAC], ends: both, endOrder: byCable }
+        data: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }
+
+      # Steckertyp bestimmt Vorlage und Format – aus dem NetBox-Interface-Typ des beschrifteten Endes.
+      - kind: network-plugs
+        title: Netzwerk-Stecker (beide Enden, Format je Steckertyp)
+        groups: [cables, plugs]
+        forEach: { source: cables, category: network, portMatch: "^(QSFP|SFP|eth)", ends: both, endOrder: byEnd }
+        combine:
+          field: flags
+          perLabel: 4
+          itemData: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }
+        variants:
+          - name: QSFP
+            match: { form: qsfp }
+            template: stecker-sammel@1
+            target: stecker-sammel
+          - name: SFP
+            match: { form: sfp }
+            template: stecker-flach@1
+            target: stecker-flach
+            combine: false
+            data: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }
+          - name: RJ45
+            match: { form: rj45 }
+            template: kabelfahne@1
+            target: fahne-12mm
+            combine: false
+            data: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }
+
+      - kind: iec-plugs
+        title: Kaltgeräte-Stecker
+        groups: [cables, plugs]
+        template: stecker-sammel@1
+        target: stecker-sammel
+        forEach: { source: cables, ports: [PSU1, PSU2], ends: here }
+        combine:
+          field: flags
+          perLabel: 2
+          itemData: { near: "{{cable.here.port}}", far: "{{cable.there.text}}" }
+
+  supermicro-1u:
+    description: Supermicro 1U, 4 Schächte (erbt alles von dell-r750)
+    extends: dell-r750
+    match: []
+    bays: { count: 4, first: 0 }
+    labels:
+      - kind: cable-flags
+        title: Kabelfähnchen PSU1/PSU2/IPMI (beide Enden)
+        groups: [cables]
+        template: kabelfahne@1
+        target: fahne-12mm
+        forEach: { source: cables, ports: [PSU1, PSU2, IPMI], ends: both, endOrder: byCable }
+        data: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }

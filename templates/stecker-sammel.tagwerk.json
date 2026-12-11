@@ -1,0 +1,155 @@
+{
+  "format": "tagwerk.template/1",
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "template": {
+    "id": "stecker-sammel",
+    "kind": "template",
+    "name": "Stecker-Sammeletikett",
+    "description": "Mehrere Steckerbeschriftungen nebeneinander auf einem Etikett, mit Schnittlinien; ein Rand bleibt als Abziehkante frei.",
+    "tags": [
+      "rack-labeler"
+    ],
+    "version": 1
+  },
+  "document": {
+    "format": "tagwerk.label/1",
+    "meta": {
+      "name": "Stecker-Sammeletikett"
+    },
+    "size": {
+      "mode": "flexible",
+      "designWidthMm": 80,
+      "designHeightMm": 10
+    },
+    "orientation": "landscape",
+    "fields": [
+      {
+        "key": "flags",
+        "label": "Teile",
+        "type": "list",
+        "required": true,
+        "min": 1,
+        "max": 12,
+        "itemFields": [
+          {
+            "key": "near",
+            "label": "Dieses Ende",
+            "type": "text",
+            "required": true,
+            "sample": "srv-r12-07 QSFP1"
+          },
+          {
+            "key": "far",
+            "label": "Anderes Ende",
+            "type": "text",
+            "required": true,
+            "sample": "sw-r12-01 Eth1/23"
+          }
+        ],
+        "sample": [
+          {
+            "near": "srv-r12-07 QSFP1",
+            "far": "sw-r12-01 Eth1/23"
+          },
+          {
+            "near": "srv-r12-07 QSFP2",
+            "far": "sw-r12-01 Eth1/24"
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "id": "p1",
+        "root": {
+          "id": "root",
+          "type": "frame",
+          "padding": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "layout": {
+            "mode": "flow",
+            "direction": "row",
+            "gap": 0,
+            "align": "stretch",
+            "dividers": {
+              "widthMm": 0.3,
+              "role": "cut"
+            }
+          },
+          "repeat": {
+            "field": "flags"
+          },
+          "children": [
+            {
+              "id": "cell",
+              "type": "frame",
+              "padding": 0.6,
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              },
+              "layout": {
+                "mode": "flow",
+                "direction": "column",
+                "gap": 0.3,
+                "align": "stretch"
+              },
+              "children": [
+                {
+                  "id": "near",
+                  "type": "text",
+                  "content": "{{item.near}}",
+                  "style": {
+                    "sizeMm": 3,
+                    "font": {
+                      "family": "Inter",
+                      "weight": 700
+                    }
+                  },
+                  "fit": {
+                    "mode": "both",
+                    "minSizeMm": 1.2,
+                    "maxSizeMm": 6
+                  },
+                  "maxLines": 1,
+                  "alignH": "center",
+                  "flex": {
+                    "grow": 1,
+                    "shrink": 1,
+                    "basis": 0
+                  }
+                },
+                {
+                  "id": "far",
+                  "type": "text",
+                  "content": "{{item.far}}",
+                  "style": {
+                    "sizeMm": 3
+                  },
+                  "fit": {
+                    "mode": "both",
+                    "minSizeMm": 1.2,
+                    "maxSizeMm": 6
+                  },
+                  "maxLines": 1,
+                  "alignH": "center",
+                  "flex": {
+                    "grow": 1,
+                    "shrink": 1,
+                    "basis": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": []
+}

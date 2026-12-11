@@ -1,0 +1,100 @@
+{
+  "format": "tagwerk.template/1",
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "template": {
+    "id": "server-name",
+    "kind": "template",
+    "name": "Server-Name",
+    "description": "Servername/-nummer, so groß wie möglich (Vorder-/Rückseite, Plattenschächte).",
+    "tags": [
+      "rack-labeler"
+    ],
+    "version": 1
+  },
+  "document": {
+    "format": "tagwerk.label/1",
+    "meta": {
+      "name": "Server-Name"
+    },
+    "size": {
+      "mode": "flexible",
+      "designWidthMm": 50,
+      "designHeightMm": 25
+    },
+    "orientation": "any",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Servername",
+        "type": "text",
+        "required": true,
+        "sample": "srv-r12-07"
+      },
+      {
+        "key": "sub",
+        "label": "Zusatzzeile",
+        "type": "text",
+        "required": false,
+        "sample": "R12-U23"
+      }
+    ],
+    "pages": [
+      {
+        "id": "p1",
+        "root": {
+          "id": "root",
+          "type": "frame",
+          "padding": 1,
+          "layout": {
+            "mode": "flow",
+            "direction": "column",
+            "gap": 0.5,
+            "align": "stretch"
+          },
+          "children": [
+            {
+              "id": "name",
+              "type": "text",
+              "content": "{{name}}",
+              "style": {
+                "sizeMm": 10,
+                "font": {
+                  "family": "Inter",
+                  "weight": 700
+                }
+              },
+              "fit": {
+                "mode": "both",
+                "minSizeMm": 2,
+                "maxSizeMm": 40
+              },
+              "alignH": "center",
+              "alignV": "middle",
+              "maxLines": 1,
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              }
+            },
+            {
+              "id": "sub",
+              "type": "text",
+              "content": "{{sub}}",
+              "style": {
+                "sizeMm": 3
+              },
+              "alignH": "center",
+              "maxLines": 1,
+              "visibleWhen": {
+                "field": "sub",
+                "op": "notEmpty"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": []
+}

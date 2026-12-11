@@ -1,0 +1,38 @@
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 81,
+      "name": "IPMI",
+      "type": {
+        "value": "1000base-t"
+      },
+      "mgmt_only": true,
+      "cable": {
+        "id": 201
+      }
+    },
+    {
+      "id": 82,
+      "name": "QSFP1",
+      "type": {
+        "value": "100gbase-x-qsfp28"
+      },
+      "mgmt_only": false,
+      "cable": {
+        "id": 202
+      }
+    },
+    {
+      "id": 83,
+      "name": "QSFP2",
+      "type": {
+        "value": "100gbase-x-qsfp28"
+      },
+      "mgmt_only": false,
+      "cable": null
+    }
+  ]
+}

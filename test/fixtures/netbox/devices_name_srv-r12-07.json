@@ -1,0 +1,43 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 3,
+      "name": "srv-r12-07",
+      "device_type": {
+        "id": 1,
+        "slug": "dell-r750",
+        "model": "PowerEdge R750",
+        "manufacturer": {
+          "id": 1,
+          "name": "Dell"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R12"
+      },
+      "position": 23,
+      "face": {
+        "value": "front",
+        "label": "Front"
+      },
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "7XK2M93",
+      "asset_tag": "INV-004711"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "total": 1,
+  "rows": [
+    {
+      "id": 78,
+      "name": "srv-r03-02",
+      "asset_tag": "INV-004800",
+      "serial": "SM123456",
+      "model": {
+        "id": 2,
+        "name": "SYS-110P"
+      },
+      "model_number": "R750",
+      "status_label": {
+        "id": 2,
+        "name": "Im Einsatz",
+        "status_type": "deployable"
+      },
+      "category": {
+        "id": 3,
+        "name": "Server"
+      },
+      "manufacturer": {
+        "id": 1,
+        "name": "Dell"
+      },
+      "location": {
+        "id": 4,
+        "name": "RZ 1 / R03"
+      },
+      "supplier": {
+        "id": 5,
+        "name": "Müller &amp; Söhne"
+      },
+      "purchase_date": {
+        "date": "2024-03-18",
+        "formatted": "18.03.2024"
+      },
+      "notes": null,
+      "custom_fields": {
+        "Disk 0 Serial": {
+          "field": "_snipeit_disk_0_serial_6",
+          "value": "SM-A0",
+          "field_format": "ANY"
+        },
+        "Disk 1 Serial": {
+          "field": "_snipeit_disk_1_serial_7",
+          "value": "SM-A1",
+          "field_format": "ANY"
+        },
+        "Disk 2 Serial": {
+          "field": "_snipeit_disk_2_serial_8",
+          "value": "",
+          "field_format": "ANY"
+        },
+        "Disk-Liste": {
+          "field": "_snipeit_disk_liste_9",
+          "value": "3: SM-A3\n4 = SM-A4",
+          "field_format": "ANY"
+        }
+      }
+    }
+  ]
+}

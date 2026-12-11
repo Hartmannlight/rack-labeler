@@ -1,0 +1,141 @@
+{
+  "count": 4,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 5,
+      "name": "sw-r12-mgmt-01",
+      "device_type": {
+        "id": 3,
+        "slug": "switch-mgmt",
+        "model": "Mgmt 48",
+        "manufacturer": {
+          "name": "X"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R12"
+      },
+      "position": 40,
+      "face": {
+        "value": "front",
+        "label": "Front"
+      },
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "",
+      "asset_tag": null
+    },
+    {
+      "id": 6,
+      "name": "sw-r12-01",
+      "device_type": {
+        "id": 4,
+        "slug": "switch-100g",
+        "model": "SN2700",
+        "manufacturer": {
+          "name": "X"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R12"
+      },
+      "position": 41,
+      "face": {
+        "value": "front",
+        "label": "Front"
+      },
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "",
+      "asset_tag": null
+    },
+    {
+      "id": 7,
+      "name": "PDU-R12-A",
+      "device_type": {
+        "id": 5,
+        "slug": "pdu",
+        "model": "PDU",
+        "manufacturer": {
+          "name": "X"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R12"
+      },
+      "position": null,
+      "face": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "",
+      "asset_tag": null
+    },
+    {
+      "id": 8,
+      "name": "PDU-R12-B",
+      "device_type": {
+        "id": 5,
+        "slug": "pdu",
+        "model": "PDU",
+        "manufacturer": {
+          "name": "X"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R12"
+      },
+      "position": null,
+      "face": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "",
+      "asset_tag": null
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": 77,
+  "name": "srv-r12-07",
+  "asset_tag": "INV-004711",
+  "serial": "7XK2M93",
+  "model": {
+    "id": 1,
+    "name": "PowerEdge R750"
+  },
+  "model_number": "R750",
+  "status_label": {
+    "id": 2,
+    "name": "Im Einsatz",
+    "status_type": "deployable"
+  },
+  "category": {
+    "id": 3,
+    "name": "Server"
+  },
+  "manufacturer": {
+    "id": 1,
+    "name": "Dell"
+  },
+  "location": {
+    "id": 4,
+    "name": "RZ 1 / R12"
+  },
+  "supplier": {
+    "id": 5,
+    "name": "Müller &amp; Söhne"
+  },
+  "purchase_date": {
+    "date": "2024-03-18",
+    "formatted": "18.03.2024"
+  },
+  "notes": "Datenbank &amp; Backup",
+  "custom_fields": {
+    "Betriebssystem": {
+      "field": "_snipeit_os_1",
+      "value": "Debian 12",
+      "field_format": "ANY"
+    }
+  }
+}

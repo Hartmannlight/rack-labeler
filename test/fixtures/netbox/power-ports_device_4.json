@@ -1,0 +1,25 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 91,
+      "name": "PSU1",
+      "type": {
+        "value": "iec-60320-c14"
+      },
+      "cable": {
+        "id": 203
+      }
+    },
+    {
+      "id": 92,
+      "name": "PSU2",
+      "type": {
+        "value": "iec-60320-c14"
+      },
+      "cable": null
+    }
+  ]
+}

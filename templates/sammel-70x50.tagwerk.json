@@ -1,0 +1,160 @@
+{
+  "format": "tagwerk.template/1",
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "template": {
+    "id": "sammel-70x50",
+    "kind": "template",
+    "name": "Sammeletikett 70×50",
+    "description": "70 × 50 mm: bis zu 12 Teile (Kabelfähnchen, Stecker, Namen) übereinander mit Schnittlinien; je Teil eigenes Ende groß, Gegenstelle darunter.",
+    "tags": [
+      "rack-labeler"
+    ],
+    "version": 1
+  },
+  "document": {
+    "format": "tagwerk.label/1",
+    "meta": {
+      "name": "Sammeletikett 70×50"
+    },
+    "size": {
+      "mode": "fixed",
+      "widthMm": 70,
+      "heightMm": 50
+    },
+    "orientation": "landscape",
+    "fields": [
+      {
+        "key": "parts",
+        "label": "Teile",
+        "type": "list",
+        "required": true,
+        "min": 1,
+        "max": 12,
+        "itemFields": [
+          {
+            "key": "near",
+            "label": "Dieses Ende / Name",
+            "type": "text",
+            "required": true,
+            "sample": "srv-r12-07 QSFP1"
+          },
+          {
+            "key": "far",
+            "label": "Anderes Ende / Zusatz",
+            "type": "text",
+            "required": false,
+            "sample": "sw-r12-bottom Port 48"
+          }
+        ],
+        "sample": [
+          {
+            "near": "srv-r12-07 QSFP1",
+            "far": "sw-r12-bottom Port 48"
+          },
+          {
+            "near": "srv-r12-07 QSFP2",
+            "far": "sw-r12-top Port 48"
+          },
+          {
+            "near": "srv-r12-07 SFP1",
+            "far": "sw-r12-bottom Port 8"
+          },
+          {
+            "near": "srv-r12-07 PSU1",
+            "far": "pdu-r12-a C1"
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "id": "p1",
+        "root": {
+          "id": "root",
+          "type": "frame",
+          "padding": 1,
+          "layout": {
+            "mode": "flow",
+            "direction": "column",
+            "gap": 0,
+            "align": "stretch",
+            "dividers": {
+              "widthMm": 0.3,
+              "role": "cut"
+            }
+          },
+          "repeat": {
+            "field": "parts"
+          },
+          "children": [
+            {
+              "id": "cell",
+              "type": "frame",
+              "padding": 0.8,
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              },
+              "layout": {
+                "mode": "flow",
+                "direction": "column",
+                "gap": 0.4,
+                "align": "stretch"
+              },
+              "children": [
+                {
+                  "id": "near",
+                  "type": "text",
+                  "content": "{{item.near}}",
+                  "style": {
+                    "sizeMm": 8,
+                    "font": {
+                      "family": "Inter",
+                      "weight": 700
+                    }
+                  },
+                  "fit": {
+                    "mode": "both",
+                    "minSizeMm": 2,
+                    "maxSizeMm": 22
+                  },
+                  "maxLines": 1,
+                  "alignH": "center",
+                  "alignV": "middle",
+                  "flex": {
+                    "grow": 3,
+                    "shrink": 1,
+                    "basis": 0
+                  }
+                },
+                {
+                  "id": "far",
+                  "type": "text",
+                  "content": "{{item.far}}",
+                  "style": {
+                    "sizeMm": 5
+                  },
+                  "fit": {
+                    "mode": "both",
+                    "minSizeMm": 1.8,
+                    "maxSizeMm": 12
+                  },
+                  "maxLines": 1,
+                  "alignH": "center",
+                  "alignV": "middle",
+                  "flex": {
+                    "grow": 2,
+                    "shrink": 1,
+                    "basis": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": []
+}

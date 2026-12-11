@@ -1,0 +1,200 @@
+{
+  "format": "tagwerk.template/1",
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "template": {
+    "id": "platten-70x50",
+    "kind": "template",
+    "name": "Plattenzeilen 70×50",
+    "description": "70 × 50 mm: bis zu 12 Schächte, je Zeile Schacht + Servername + Seriennummer, Schnittlinien dazwischen.",
+    "tags": [
+      "rack-labeler"
+    ],
+    "version": 1
+  },
+  "document": {
+    "format": "tagwerk.label/1",
+    "meta": {
+      "name": "Plattenzeilen 70×50"
+    },
+    "size": {
+      "mode": "fixed",
+      "widthMm": 70,
+      "heightMm": 50
+    },
+    "orientation": "landscape",
+    "fields": [
+      {
+        "key": "name",
+        "label": "Servername",
+        "type": "text",
+        "required": true,
+        "sample": "srv-r12-07"
+      },
+      {
+        "key": "bays",
+        "label": "Schächte",
+        "type": "list",
+        "required": true,
+        "min": 1,
+        "max": 12,
+        "itemFields": [
+          {
+            "key": "bay",
+            "label": "Schacht",
+            "type": "text",
+            "required": true,
+            "sample": "0"
+          },
+          {
+            "key": "serial",
+            "label": "Seriennummer",
+            "type": "text",
+            "required": false,
+            "sample": "WD-WCC4N1234567"
+          }
+        ],
+        "sample": [
+          {
+            "bay": "0",
+            "serial": "WD-WCC4N1234567"
+          },
+          {
+            "bay": "1",
+            "serial": "WD-WCC4N7654321"
+          },
+          {
+            "bay": "2",
+            "serial": "ZA1B2C3D"
+          },
+          {
+            "bay": "3",
+            "serial": "ZA1B2C3E"
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "id": "p1",
+        "root": {
+          "id": "root",
+          "type": "frame",
+          "padding": 1,
+          "layout": {
+            "mode": "flow",
+            "direction": "column",
+            "gap": 0,
+            "align": "stretch",
+            "dividers": {
+              "widthMm": 0.3,
+              "role": "cut"
+            }
+          },
+          "repeat": {
+            "field": "bays"
+          },
+          "children": [
+            {
+              "id": "cell",
+              "type": "frame",
+              "padding": 0.6,
+              "flex": {
+                "grow": 1,
+                "shrink": 1,
+                "basis": 0
+              },
+              "layout": {
+                "mode": "flow",
+                "direction": "row",
+                "gap": 2,
+                "align": "stretch"
+              },
+              "children": [
+                {
+                  "id": "bay",
+                  "type": "text",
+                  "content": "{{item.bay}}",
+                  "style": {
+                    "sizeMm": 8,
+                    "font": {
+                      "family": "Inter",
+                      "weight": 700
+                    }
+                  },
+                  "fit": {
+                    "mode": "both",
+                    "minSizeMm": 2,
+                    "maxSizeMm": 16
+                  },
+                  "alignH": "center",
+                  "alignV": "middle",
+                  "maxLines": 1,
+                  "flex": {
+                    "minWidth": 10,
+                    "maxWidth": 10,
+                    "shrink": 0
+                  }
+                },
+                {
+                  "id": "col",
+                  "type": "frame",
+                  "flex": {
+                    "grow": 1,
+                    "shrink": 1,
+                    "basis": 0
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "direction": "column",
+                    "gap": 0.2,
+                    "align": "stretch"
+                  },
+                  "children": [
+                    {
+                      "id": "name",
+                      "type": "text",
+                      "content": "{{name}}",
+                      "style": {
+                        "sizeMm": 2.4
+                      },
+                      "fit": {
+                        "mode": "shrink",
+                        "minSizeMm": 1.4
+                      },
+                      "maxLines": 1
+                    },
+                    {
+                      "id": "serial",
+                      "type": "text",
+                      "content": "{{item.serial}}",
+                      "style": {
+                        "sizeMm": 7,
+                        "font": {
+                          "family": "Inter",
+                          "weight": 700
+                        }
+                      },
+                      "fit": {
+                        "mode": "both",
+                        "minSizeMm": 1.6,
+                        "maxSizeMm": 14
+                      },
+                      "alignV": "middle",
+                      "maxLines": 1,
+                      "flex": {
+                        "grow": 1,
+                        "shrink": 1,
+                        "basis": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "components": []
+}

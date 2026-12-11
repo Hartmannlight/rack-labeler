@@ -1,0 +1,179 @@
+# Rack-Labeler – Beispielkonfiguration. Kopieren nach rack-labeler.config.yaml und anpassen.
+# Zugangsdaten stehen NICHT hier, sondern in Umgebungsvariablen (siehe .env.example) bzw. NAME_FILE-Dateien.
+#
+# Aufbau: je NetBox-Gerätetyp (device_type slug) eine Liste von Etikett-Arten. Jede Art nennt die gepinnte
+# Tagwerk-Vorlage ("id@version"), das Tagwerk-Ziel (Drucker + Rolle) und die Datenzuordnung.
+# Werte in `data` sind Texte mit {{ausdruck}}; fehlt ein Wert, wird der ganze Server nicht gedruckt und der
+# Fehler benannt – es gibt nie einen halben Satz.
+#
+# Verfügbare Variablen:
+#   device.*   name, model, manufacturer, rack, position, rackU ("R12-U23"), face, site, role, serial, assetTag, url
+#   asset.*    tag, id, name, serial, model, modelNumber, manufacturer, category, status, location, supplier,
+#              purchaseDate, notes, url, fields["Custom Field"]    (aus Snipe-IT)
+#   disks      belegte Schächte [{bay, serial, model, sizeGb, assetTag}]      bays   alle Schächte (leere: serial "")
+#   cables     alle Kabel des Servers; in forEach-Arten außerdem `cable`:
+#                cable.near / cable.far   = Ende an dieser Etikettenseite / am anderen Ende
+#                cable.here / cable.there = Ende am Server / an der Gegenstelle
+#                je Ende: text ("sw-r12-01 Eth1/23"), device, port, rack, position, rackU
+#                cable.id, label, type, color, lengthM, category, end ("here"|"there"), endNumber
+#   disk       (forEach disks/bays) bay, serial, model, assetTag        item  = cable bzw. disk
+#   index, count, today   Zähler innerhalb einer forEach-Art, Datum
+# Filter: upper lower trim default("x") prefix("x") suffix("x") pad(n,"0") truncate(n,"…") slice(a,b) replace("a","b")
+#         number(d) join(", ") first length
+
+tagwerk:
+  url: http://127.0.0.1:18090
+  tokenEnv: TAGWERK_TOKEN # oder TAGWERK_TOKEN_FILE=/run/secrets/tagwerk
+  webhookSecretEnv: TAGWERK_WEBHOOK_SECRET
+  policy: hold # Größenkonflikte anhalten statt still skalieren
+  confirmWarnings: false
+
+netbox:
+  url: https://netbox.example.lan
+  tokenEnv: NETBOX_TOKEN
+  # Eigenheit „virtual chassi“ (statt NetBox-Virtual-Chassis): echte Switches stehen mit 0 Interfaces im Rack, ein
+  # Sammelgerät (nicht im Rack) trägt die Interfaces beider Switches, alle Kabel enden dort. Einkommentieren, um das
+  # Kabelende auf den echten Switch zurückzuführen (xe-1/0/8 → unterer Switch, Port 8; xe-0/0/8 → oberer Switch):
+  # virtualChassis:
+  #   deviceTypes: [virtual-chassi]
+  #   memberDeviceTypes: [juniper-ex4650]
+  #   interfacePattern: "^[a-z]+-(\\d+)/(\\d+)/(\\d+)$"
+  #   order: top-first
+  #   text: "{{member}} Port {{portNumber}}"
+  # Steckertyp → Vorlage: siehe `variants` in README („Steckertyp bestimmt die Vorlage“) und .rack-labeler/netbox.config.yaml
+
+snipeit:
+  url: https://snipeit.example.lan
+  tokenEnv: SNIPEIT_TOKEN
+  lookup: [assetTag, serial] # Asset-Tag aus NetBox, sonst Seriennummer
+  disks:
+    source: assigned-assets # Platten sind Snipe-IT-Assets, dem Server-Asset zugewiesen
+    category: Festplatte
+    bayFrom: name # Name der Platte, z. B. "Bay 3"
+    bayRegex: "Bay\\s*(\\d+)"
+    # Alternativen: source: custom-fields (serialFieldPattern / serialListField) oder components – siehe README
+
+deviceTypes:
+  dell-r750:
+    description: Dell PowerEdge R750, 12 Schächte
+    bays: { count: 12, first: 0 }
+    labels:
+      - kind: name-front
+        title: Name Vorderseite
+        groups: [names]
+        template: server-name@1
+        target: flach-50x25
+        data: { name: "{{device.name}}", sub: "{{device.rackU}}" }
+
+      - kind: name-rear
+        title: Name Rückseite
+        groups: [names]
+        template: server-name@1
+        target: flach-50x25
+        data: { name: "{{device.name}}", sub: "{{device.rackU}}" }
+
+      # Alle Schächte auf EINEM Streifen (Name + Schacht + Seriennummer je Zelle), Schnittlinien dazwischen.
+      # `bays` = alle 12 Schächte; leere Schächte bekommen nur Name und Schachtnummer.
+      - kind: disk-strip
+        title: Plattenschächte (Name + Seriennummer)
+        groups: [disks]
+        template: platten-streifen@1
+        target: flach-62
+        data:
+          name: "{{device.name}}"
+          bays: { each: bays, map: { bay: "{{item.bay}}", serial: "{{item.serial | default('')}}" } }
+
+      - kind: top
+        title: Oberseite
+        groups: [top]
+        template: oberseite@1
+        target: gross-100x50
+        data:
+          tag: "{{asset.tag}}"
+          name: "{{device.name}}"
+          url: "{{asset.url}}"
+          model: "{{asset.model | default('')}}"
+          serial: "{{asset.serial | default('')}}"
+          rack: "{{device.rackU | default('')}}"
+          purchased: "{{asset.purchaseDate | default('')}}"
+
+      # Kabelfähnchen an BEIDEN Enden für PSU1, PSU2 und IPMI; je Ende ein Fähnchen, beide Enden hintereinander.
+      - kind: cable-flags
+        title: Kabelfähnchen PSU1/PSU2/IPMI (beide Enden)
+        groups: [cables]
+        template: kabelfahne@1
+        target: fahne-12mm
+        forEach: { source: cables, ports: [PSU1, PSU2, IPMI], ends: both, endOrder: byCable }
+        data: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }
+
+      # QSFP-Stecker an beiden Enden (auch am Switch). Alle vier Teile auf einem Etikett, erst die Server-Enden,
+      # dann die Switch-Enden; der Mitarbeiter schneidet an den Schnittlinien.
+      - kind: qsfp-plugs
+        title: QSFP-Stecker (beide Enden)
+        groups: [cables, plugs]
+        template: stecker-sammel@1
+        target: stecker-sammel
+        forEach: { source: cables, ports: [QSFP1, QSFP2], ends: both, endOrder: byEnd }
+        combine:
+          field: flags
+          perLabel: 4
+          itemData: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }
+        data: {}
+
+      # Kaltgerätekabel: Stecker am Server, beide Netzteile auf einem Etikett
+      - kind: iec-plugs
+        title: Kaltgeräte-Stecker
+        groups: [cables, plugs]
+        template: stecker-sammel@1
+        target: stecker-sammel
+        forEach: { source: cables, ports: [PSU1, PSU2], ends: here }
+        combine:
+          field: flags
+          perLabel: 2
+          itemData: { near: "{{cable.here.port}}", far: "{{cable.there.text}}" }
+        data: {}
+
+  supermicro-1u:
+    description: Supermicro 1U, 4 Schächte
+    bays: { count: 4, first: 0 }
+    labels:
+      - kind: name-front
+        title: Name Vorderseite
+        groups: [names]
+        template: server-name@1
+        target: flach-50x25
+        data: { name: "{{device.name}}", sub: "{{device.rackU}}" }
+      - kind: name-rear
+        title: Name Rückseite
+        groups: [names]
+        template: server-name@1
+        target: flach-50x25
+        data: { name: "{{device.name}}", sub: "{{device.rackU}}" }
+      - kind: disk-strip
+        title: Plattenschächte
+        groups: [disks]
+        template: platten-streifen@1
+        target: flach-62
+        data:
+          name: "{{device.name}}"
+          bays: { each: bays, map: { bay: "{{item.bay}}", serial: "{{item.serial | default('')}}" } }
+      - kind: top
+        title: Oberseite
+        groups: [top]
+        template: oberseite@1
+        target: gross-100x50
+        data:
+          tag: "{{asset.tag}}"
+          name: "{{device.name}}"
+          url: "{{asset.url}}"
+          model: "{{asset.model | default('')}}"
+          serial: "{{asset.serial | default('')}}"
+          rack: "{{device.rackU | default('')}}"
+          purchased: "{{asset.purchaseDate | default('')}}"
+      - kind: cable-flags
+        title: Kabelfähnchen PSU1/PSU2/IPMI (beide Enden)
+        groups: [cables]
+        template: kabelfahne@1
+        target: fahne-12mm
+        forEach: { source: cables, ports: [PSU1, PSU2, IPMI], ends: both }
+        data: { near: "{{cable.near.text}}", far: "{{cable.far.text}}" }

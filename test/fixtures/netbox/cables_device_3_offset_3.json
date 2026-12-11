@@ -1,0 +1,105 @@
+{
+  "count": 5,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 104,
+      "label": "K-104",
+      "type": {
+        "value": "power"
+      },
+      "color": "",
+      "length": 1.5,
+      "length_unit": {
+        "value": "m"
+      },
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.powerport",
+          "object_id": 41,
+          "object": {
+            "id": 41,
+            "name": "PSU1",
+            "display": "PSU1",
+            "device": {
+              "id": 3,
+              "url": "https://netbox.example.lan/api/dcim/devices/3/",
+              "display": "srv-r12-07",
+              "name": "srv-r12-07"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.poweroutlet",
+          "object_id": 71,
+          "object": {
+            "id": 71,
+            "name": "A7",
+            "display": "A7",
+            "device": {
+              "id": 7,
+              "url": "https://netbox.example.lan/api/dcim/devices/7/",
+              "display": "PDU-R12-A",
+              "name": "PDU-R12-A"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "label": "",
+      "type": {
+        "value": "power"
+      },
+      "color": "",
+      "length": 1.5,
+      "length_unit": {
+        "value": "m"
+      },
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.powerport",
+          "object_id": 42,
+          "object": {
+            "id": 42,
+            "name": "PSU2",
+            "display": "PSU2",
+            "device": {
+              "id": 3,
+              "url": "https://netbox.example.lan/api/dcim/devices/3/",
+              "display": "srv-r12-07",
+              "name": "srv-r12-07"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.poweroutlet",
+          "object_id": 72,
+          "object": {
+            "id": 72,
+            "name": "B7",
+            "display": "B7",
+            "device": {
+              "id": 8,
+              "url": "https://netbox.example.lan/api/dcim/devices/8/",
+              "display": "PDU-R12-B",
+              "name": "PDU-R12-B"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

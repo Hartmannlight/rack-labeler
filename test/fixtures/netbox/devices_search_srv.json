@@ -1,0 +1,79 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 3,
+      "name": "srv-r12-07",
+      "device_type": {
+        "id": 1,
+        "slug": "dell-r750",
+        "model": "PowerEdge R750",
+        "manufacturer": {
+          "id": 1,
+          "name": "Dell"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R12"
+      },
+      "position": 23,
+      "face": {
+        "value": "front",
+        "label": "Front"
+      },
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "7XK2M93",
+      "asset_tag": "INV-004711"
+    },
+    {
+      "id": 4,
+      "name": "srv-r03-02",
+      "device_type": {
+        "id": 2,
+        "slug": "supermicro-1u",
+        "model": "SYS-110P",
+        "manufacturer": {
+          "id": 2,
+          "name": "Supermicro"
+        }
+      },
+      "role": {
+        "id": 1,
+        "name": "Server"
+      },
+      "site": {
+        "id": 1,
+        "name": "Rechenzentrum 1"
+      },
+      "rack": {
+        "id": 1,
+        "name": "R03"
+      },
+      "position": 10,
+      "face": {
+        "value": "front",
+        "label": "Front"
+      },
+      "status": {
+        "value": "active",
+        "label": "Active"
+      },
+      "serial": "SM123456",
+      "asset_tag": null
+    }
+  ]
+}

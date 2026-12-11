@@ -1,0 +1,44 @@
+{
+  "name": "rack-labeler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Beschriftung von Server-Racks aus NetBox und Snipe-IT über Tagwerk",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "rack-labeler": "./bin/rack-labeler.mjs"
+  },
+  "scripts": {
+    "cli": "tsx src/bin.ts",
+    "serve": "tsx src/bin.ts serve",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:integration": "cross-env RACK_LABELER_INTEGRATION=1 vitest run test/integration",
+    "smoke": "tsx scripts/smoke.ts",
+    "setup:hub": "tsx scripts/setup-dev-hub.ts",
+    "dev:netbox": "tsx scripts/dev-netbox.ts"
+  },
+  "dependencies": {
+    "@tagwerk/api-client": "git+https://github.com/Hartmannlight/Tagwerk.git#a44ff68c37ef4ad98cb72d0de143932a180965e0&path:/packages/api-client",
+    "ajv": "^8.17.1",
+    "fastify": "^5.2.0",
+    "tsx": "^4.19.0",
+    "yaml": "^2.6.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^24.0.0",
+    "cross-env": "^10.0.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^3.0.0"
+  }
+}

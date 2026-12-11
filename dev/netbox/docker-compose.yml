@@ -1,0 +1,71 @@
+# Lokale NetBox NUR zum Entwickeln/Testen des Rack-Labelers (Port 127.0.0.1:18200).
+# Abgeleitet von https://github.com/netbox-community/netbox-docker (Apache-2.0, siehe LICENSE.netbox-docker).
+# Zugangsdaten erzeugt `pnpm dev:netbox up` zufällig in dev/netbox/env/ (gitignored).
+name: rl-netbox
+services:
+  netbox: &netbox
+    image: docker.io/netboxcommunity/netbox:v4.7-5.1.2
+    depends_on: [postgres, redis, redis-cache]
+    env_file: env/netbox.env
+    user: "netbox:root"
+    ports:
+      - "127.0.0.1:18200:8080"
+    healthcheck:
+      test: /opt/netbox/health.sh
+      start_period: 180s
+      timeout: 3s
+      interval: 15s
+    volumes:
+      - ./configuration:/etc/netbox/config:z,ro
+      - netbox-media-files:/opt/netbox/netbox/media:rw
+      - netbox-reports-files:/opt/netbox/netbox/reports:rw
+      - netbox-scripts-files:/opt/netbox/netbox/scripts:rw
+  netbox-worker:
+    <<: *netbox
+    ports: []
+    depends_on:
+      netbox:
+        condition: service_healthy
+    command: [/opt/netbox/venv/bin/python, /opt/netbox/netbox/manage.py, rqworker]
+    healthcheck:
+      test: ps -aux | grep -v grep | grep -q rqworker || exit 1
+      start_period: 20s
+      timeout: 3s
+      interval: 15s
+  postgres:
+    image: docker.io/postgres:18-alpine
+    env_file: env/postgres.env
+    healthcheck:
+      test: pg_isready -q -t 2 -d $$POSTGRES_DB -U $$POSTGRES_USER
+      start_period: 20s
+      timeout: 30s
+      interval: 10s
+      retries: 5
+    volumes:
+      - netbox-postgres:/var/lib/postgresql
+  redis:
+    image: docker.io/valkey/valkey:9.1-alpine
+    command: [sh, -c, "valkey-server --appendonly yes --requirepass $$REDIS_PASSWORD"]
+    env_file: env/redis.env
+    healthcheck: &redis-healthcheck
+      test: '[ $$(valkey-cli --pass "$${REDIS_PASSWORD}" ping) = ''PONG'' ]'
+      start_period: 5s
+      timeout: 3s
+      interval: 1s
+      retries: 5
+    volumes:
+      - netbox-redis-data:/data
+  redis-cache:
+    image: docker.io/valkey/valkey:9.1-alpine
+    command: [sh, -c, "valkey-server --requirepass $$REDIS_PASSWORD"]
+    env_file: env/redis-cache.env
+    healthcheck: *redis-healthcheck
+    volumes:
+      - netbox-redis-cache-data:/data
+volumes:
+  netbox-media-files:
+  netbox-postgres:
+  netbox-redis-cache-data:
+  netbox-redis-data:
+  netbox-reports-files:
+  netbox-scripts-files:

@@ -1,0 +1,6 @@
+node_modules
+out
+templates
+test/fixtures
+pnpm-lock.yaml
+.rack-labeler

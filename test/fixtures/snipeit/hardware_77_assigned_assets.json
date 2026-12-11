@@ -1,0 +1,168 @@
+{
+  "total": 11,
+  "rows": [
+    {
+      "id": 900,
+      "name": "Bay 0",
+      "asset_tag": "INV-D00900",
+      "serial": "WD-WCC4N1000",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 901,
+      "name": "Bay 1",
+      "asset_tag": "INV-D00901",
+      "serial": "WD-WCC4N1001",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 902,
+      "name": "Bay 2",
+      "asset_tag": "INV-D00902",
+      "serial": "WD-WCC4N1002",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 903,
+      "name": "Bay 3",
+      "asset_tag": "INV-D00903",
+      "serial": "WD-WCC4N1003",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 904,
+      "name": "Bay 4",
+      "asset_tag": "INV-D00904",
+      "serial": "WD-WCC4N1004",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 905,
+      "name": "Bay 5",
+      "asset_tag": "INV-D00905",
+      "serial": "WD-WCC4N1005",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 990,
+      "name": "Netzteil-Reserve",
+      "asset_tag": "INV-X1",
+      "serial": "NT-1",
+      "category": {
+        "id": 10,
+        "name": "Zubehör"
+      },
+      "model": {
+        "name": "PSU"
+      }
+    },
+    {
+      "id": 906,
+      "name": "Bay 6",
+      "asset_tag": "INV-D00906",
+      "serial": "WD-WCC4N1006",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 907,
+      "name": "Bay 7",
+      "asset_tag": "INV-D00907",
+      "serial": "WD-WCC4N1007",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 908,
+      "name": "Bay 8",
+      "asset_tag": "INV-D00908",
+      "serial": "WD-WCC4N1008",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    },
+    {
+      "id": 909,
+      "name": "Bay 9",
+      "asset_tag": "INV-D00909",
+      "serial": "WD-WCC4N1009",
+      "category": {
+        "id": 9,
+        "name": "Festplatte"
+      },
+      "model": {
+        "id": 7,
+        "name": "WD Ultrastar 8TB"
+      },
+      "notes": null
+    }
+  ]
+}

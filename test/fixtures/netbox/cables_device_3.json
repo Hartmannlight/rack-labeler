@@ -1,0 +1,154 @@
+{
+  "count": 5,
+  "next": "https://netbox.example.lan/api/dcim/cables/?device_id=3&limit=200&offset=3",
+  "previous": null,
+  "results": [
+    {
+      "id": 101,
+      "label": "",
+      "type": {
+        "value": "cat6"
+      },
+      "color": "ffeb3b",
+      "length": 2,
+      "length_unit": {
+        "value": "m"
+      },
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 31,
+          "object": {
+            "id": 31,
+            "name": "IPMI",
+            "display": "IPMI",
+            "device": {
+              "id": 3,
+              "url": "https://netbox.example.lan/api/dcim/devices/3/",
+              "display": "srv-r12-07",
+              "name": "srv-r12-07"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 51,
+          "object": {
+            "id": 51,
+            "name": "Gi1/0/17",
+            "display": "Gi1/0/17",
+            "device": {
+              "id": 5,
+              "url": "https://netbox.example.lan/api/dcim/devices/5/",
+              "display": "sw-r12-mgmt-01",
+              "name": "sw-r12-mgmt-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "label": "",
+      "type": {
+        "value": "dac-passive"
+      },
+      "color": "",
+      "length": 1,
+      "length_unit": {
+        "value": "m"
+      },
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 32,
+          "object": {
+            "id": 32,
+            "name": "QSFP1",
+            "display": "QSFP1",
+            "device": {
+              "id": 3,
+              "url": "https://netbox.example.lan/api/dcim/devices/3/",
+              "display": "srv-r12-07",
+              "name": "srv-r12-07"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 61,
+          "object": {
+            "id": 61,
+            "name": "Eth1/23",
+            "display": "Eth1/23",
+            "device": {
+              "id": 6,
+              "url": "https://netbox.example.lan/api/dcim/devices/6/",
+              "display": "sw-r12-01",
+              "name": "sw-r12-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "label": "",
+      "type": {
+        "value": "dac-passive"
+      },
+      "color": "",
+      "length": 100,
+      "length_unit": {
+        "value": "cm"
+      },
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 62,
+          "object": {
+            "id": 62,
+            "name": "Eth1/24",
+            "display": "Eth1/24",
+            "device": {
+              "id": 6,
+              "url": "https://netbox.example.lan/api/dcim/devices/6/",
+              "display": "sw-r12-01",
+              "name": "sw-r12-01"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 33,
+          "object": {
+            "id": 33,
+            "name": "QSFP2",
+            "display": "QSFP2",
+            "device": {
+              "id": 3,
+              "url": "https://netbox.example.lan/api/dcim/devices/3/",
+              "display": "srv-r12-07",
+              "name": "srv-r12-07"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

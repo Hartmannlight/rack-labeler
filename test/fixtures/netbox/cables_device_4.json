@@ -1,0 +1,148 @@
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 201,
+      "label": "",
+      "type": "cat6",
+      "color": "",
+      "length": null,
+      "length_unit": null,
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 81,
+          "object": {
+            "id": 81,
+            "name": "IPMI",
+            "display": "IPMI",
+            "device": {
+              "id": 4,
+              "url": "https://netbox.example.lan/api/dcim/devices/4/",
+              "display": "srv-r03-02",
+              "name": "srv-r03-02"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 52,
+          "object": {
+            "id": 52,
+            "name": "Gi1/0/3",
+            "display": "Gi1/0/3",
+            "device": {
+              "id": 10,
+              "url": "https://netbox.example.lan/api/dcim/devices/10/",
+              "display": "sw-r03-mgmt-01",
+              "name": "sw-r03-mgmt-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "label": "",
+      "type": {
+        "value": "dac-passive"
+      },
+      "color": "",
+      "length": 2,
+      "length_unit": {
+        "value": "m"
+      },
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 82,
+          "object": {
+            "id": 82,
+            "name": "QSFP1",
+            "display": "QSFP1",
+            "device": {
+              "id": 4,
+              "url": "https://netbox.example.lan/api/dcim/devices/4/",
+              "display": "srv-r03-02",
+              "name": "srv-r03-02"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 63,
+          "object": {
+            "id": 63,
+            "name": "Eth1/3",
+            "display": "Eth1/3",
+            "device": {
+              "id": 11,
+              "url": "https://netbox.example.lan/api/dcim/devices/11/",
+              "display": "sw-r03-01",
+              "name": "sw-r03-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "label": "",
+      "type": {
+        "value": "power"
+      },
+      "color": "",
+      "length": null,
+      "length_unit": null,
+      "status": {
+        "value": "connected"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.powerport",
+          "object_id": 91,
+          "object": {
+            "id": 91,
+            "name": "PSU1",
+            "display": "PSU1",
+            "device": {
+              "id": 4,
+              "url": "https://netbox.example.lan/api/dcim/devices/4/",
+              "display": "srv-r03-02",
+              "name": "srv-r03-02"
+            }
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.poweroutlet",
+          "object_id": 73,
+          "object": {
+            "id": 73,
+            "name": "A2",
+            "display": "A2",
+            "device": {
+              "id": 9,
+              "url": "https://netbox.example.lan/api/dcim/devices/9/",
+              "display": "PDU-R03-A",
+              "name": "PDU-R03-A"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

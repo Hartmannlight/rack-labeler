@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+out/
+*.log
+.rack-labeler/
+dev/netbox/env/
